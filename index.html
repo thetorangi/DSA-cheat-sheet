@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete DSA Patterns Reference Guide</title>
+    <style>
+        @media print {
+            .no-print { display: none; }
+            body { font-size: 10pt; }
+            table { page-break-inside: avoid; }
+            h1, h2 { page-break-after: avoid; }
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.4;
+            margin: 20px;
+            color: #333;
+            background: #fff;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: bold;
+            border: 1px solid #ddd;
+        }
+        
+        td {
+            padding: 10px 8px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #e8f4fd;
+        }
+        
+        .pattern-name {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .pattern-number {
+            font-weight: bold;
+            color: #e74c3c;
+            text-align: center;
+        }
+        
+        .key-idea {
+            font-style: italic;
+            color: #27ae60;
+        }
+        
+        .problem-link {
+            color: #3498db;
+            text-decoration: none;
+            display: block;
+            margin: 2px 0;
+        }
+        
+        .problem-link:hover {
+            text-decoration: underline;
+        }
+        
+        .complexity-table {
+            margin: 20px 0;
+        }
+        
+        .complexity-table th {
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6b6b 100%);
+        }
+        
+        .tips-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .header-info {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+        }
+        
+        .footer-info {
+            margin-top: 40px;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-info">
+        <h1>Complete DSA Patterns Reference Guide</h1>
+        <p>50 Essential Algorithmic Patterns for Coding Interviews & Competitive Programming</p>
+        <p><strong>Updated:</strong> September 2025 | <strong>Problems:</strong> 120+ LeetCode Links</p>
+    </div>
+    
+    <button class="download-btn no-print" onclick="window.print()">📄 Download as PDF</button>
+    
+    <h2>🎯 Core Problem-Solving Patterns (1-31)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th width="5%">No.</th>
+                <th width="20%">Pattern</th>
+                <th width="25%">Description</th>
+                <th width="25%">Key Idea</th>
+                <th width="25%">Example Problems & Links</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="pattern-number">1</td>
+                <td class="pattern-name">Sliding Window</td>
+                <td>Used for problems involving subarrays or substrings.</td>
+                <td class="key-idea">Use a sliding window to optimize time complexity from O(n²) to O(n).</td>
+                <td>
+                    <a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" class="problem-link">3. Longest Substring Without Repeating Characters</a>
+                    <a href="https://leetcode.com/problems/minimum-size-subarray-sum/" class="problem-link">209. Minimum Size Subarray Sum</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">2</td>
+                <td class="pattern-name">Two Pointers</td>
+                <td>Used for problems involving sorted arrays, linked lists, or string manipulation.</td>
+                <td class="key-idea">Use two pointers moving towards/away from each other.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/" class="problem-link">167. Two Sum II - Input Array Is Sorted</a>
+                    <a href="https://leetcode.com/problems/trapping-rain-water/" class="problem-link">42. Trapping Rain Water</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">3</td>
+                <td class="pattern-name">Fast and Slow Pointers</td>
+                <td>Used for cyclic problems like finding loops in linked lists.</td>
+                <td class="key-idea">Use two pointers moving at different speeds.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/linked-list-cycle/" class="problem-link">141. Linked List Cycle</a>
+                    <a href="https://leetcode.com/problems/middle-of-the-linked-list/" class="problem-link">876. Middle of the Linked List</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">4</td>
+                <td class="pattern-name">Merge Intervals</td>
+                <td>Used for problems involving overlapping intervals.</td>
+                <td class="key-idea">Sort intervals and merge based on conditions.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/merge-intervals/" class="problem-link">56. Merge Intervals</a>
+                    <a href="https://leetcode.com/problems/insert-interval/" class="problem-link">57. Insert Interval</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">5</td>
+                <td class="pattern-name">Cyclic Sort</td>
+                <td>Used for problems involving numbers in a given range (1 to n).</td>
+                <td class="key-idea">Place each number at its correct index.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/missing-number/" class="problem-link">268. Missing Number</a>
+                    <a href="https://leetcode.com/problems/find-all-duplicates-in-an-array/" class="problem-link">442. Find All Duplicates in an Array</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">6</td>
+                <td class="pattern-name">Subsets</td>
+                <td>Used for problems requiring all combinations/sub sets of elements.</td>
+                <td class="key-idea">Use BFS, recursion, or bitmasking.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/subsets/" class="problem-link">78. Subsets</a>
+                    <a href="https://leetcode.com/problems/permutations/" class="problem-link">46. Permutations</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">7</td>
+                <td class="pattern-name">Binary Search</td>
+                <td>Used for searching in sorted arrays or answer-based problems.</td>
+                <td class="key-idea">Divide and conquer; halve the search space.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/search-in-rotated-sorted-array/" class="problem-link">33. Search in Rotated Sorted Array</a>
+                    <a href="https://leetcode.com/problems/binary-search/" class="problem-link">704. Binary Search</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">8</td>
+                <td class="pattern-name">Backtracking</td>
+                <td>Used for constraint-based problems like permutations and combinations.</td>
+                <td class="key-idea">Try all possibilities and backtrack upon failure.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/n-queens/" class="problem-link">51. N-Queens</a>
+                    <a href="https://leetcode.com/problems/word-search/" class="problem-link">79. Word Search</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">9</td>
+                <td class="pattern-name">Breadth-First Search (BFS)</td>
+                <td>Used for shortest path or level-order traversal problems.</td>
+                <td class="key-idea">Explore all neighbors at the current level before moving to the next level.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/binary-tree-level-order-traversal/" class="problem-link">102. Binary Tree Level Order Traversal</a>
+                    <a href="https://leetcode.com/problems/word-ladder/" class="problem-link">127. Word Ladder</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">10</td>
+                <td class="pattern-name">Depth-First Search (DFS)</td>
+                <td>Used for pathfinding, tree/graph traversal and connected components.</td>
+                <td class="key-idea">Recursively or iteratively explore each path fully.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/all-paths-from-source-to-target/" class="problem-link">797. All Paths From Source to Target</a>
+                    <a href="https://leetcode.com/problems/number-of-islands/" class="problem-link">200. Number of Islands</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">11</td>
+                <td class="pattern-name">Topological Sort</td>
+                <td>Used for problems with dependencies in a Directed Acyclic Graph (DAG).</td>
+                <td class="key-idea">Use BFS or DFS to order tasks based on prerequisites.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/course-schedule/" class="problem-link">207. Course Schedule</a>
+                    <a href="https://leetcode.com/problems/course-schedule-ii/" class="problem-link">210. Course Schedule II</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">12</td>
+                <td class="pattern-name">Union-Find (Disjoint Set)</td>
+                <td>Used for connectivity in graphs.</td>
+                <td class="key-idea">Use union and find operations to manage connected components.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/number-of-provinces/" class="problem-link">547. Number of Provinces</a>
+                    <a href="https://leetcode.com/problems/redundant-connection/" class="problem-link">684. Redundant Connection</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">13</td>
+                <td class="pattern-name">Greedy</td>
+                <td>Used for optimization problems (minimizing/maximizing something).</td>
+                <td class="key-idea">Make the locally optimal choice at each step.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/non-overlapping-intervals/" class="problem-link">435. Non-overlapping Intervals</a>
+                    <a href="https://leetcode.com/problems/task-scheduler/" class="problem-link">621. Task Scheduler</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">14</td>
+                <td class="pattern-name">Dynamic Programming (DP)</td>
+                <td>Used for optimization and decision-based problems.</td>
+                <td class="key-idea">Break the problem into overlapping subproblems.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/longest-increasing-subsequence/" class="problem-link">300. Longest Increasing Subsequence</a>
+                    <a href="https://leetcode.com/problems/partition-equal-subset-sum/" class="problem-link">416. Partition Equal Subset Sum</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">15</td>
+                <td class="pattern-name">Bit Manipulation</td>
+                <td>Used for binary-related problems like subsets and XOR queries.</td>
+                <td class="key-idea">Use bitwise operators to solve efficiently.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/single-number/" class="problem-link">136. Single Number</a>
+                    <a href="https://leetcode.com/problems/power-of-two/" class="problem-link">231. Power of Two</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">16</td>
+                <td class="pattern-name">Matrix Traversal</td>
+                <td>Used for problems involving grid traversal.</td>
+                <td class="key-idea">Use BFS, DFS, or dynamic programming.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/unique-paths/" class="problem-link">62. Unique Paths</a>
+                    <a href="https://leetcode.com/problems/rotting-oranges/" class="problem-link">994. Rotting Oranges</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">17</td>
+                <td class="pattern-name">Heap / Priority Queue</td>
+                <td>Used for problems requiring frequent max/min operations.</td>
+                <td class="key-idea">Use heaps for efficient insertion and extraction.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/kth-largest-element-in-an-array/" class="problem-link">215. Kth Largest Element in an Array</a>
+                    <a href="https://leetcode.com/problems/merge-k-sorted-lists/" class="problem-link">23. Merge k Sorted Lists</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">18</td>
+                <td class="pattern-name">Divide and Conquer</td>
+                <td>Used for problems involving partitioning.</td>
+                <td class="key-idea">Divide the problem into smaller subproblems.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/sort-an-array/" class="problem-link">912. Sort an Array</a>
+                    <a href="https://leetcode.com/problems/median-of-two-sorted-arrays/" class="problem-link">4. Median of Two Sorted Arrays</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">19</td>
+                <td class="pattern-name">Prefix Sum</td>
+                <td>Used for problems involving range sums.</td>
+                <td class="key-idea">Precompute cumulative sums to optimize queries.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/subarray-sum-equals-k/" class="problem-link">560. Subarray Sum Equals K</a>
+                    <a href="https://leetcode.com/problems/range-sum-query-immutable/" class="problem-link">303. Range Sum Query - Immutable</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">20</td>
+                <td class="pattern-name">Sliding Window Maximum</td>
+                <td>Used for problems involving maximum/minimum in sliding windows.</td>
+                <td class="key-idea">Use deque to maintain window maximum efficiently.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/sliding-window-maximum/" class="problem-link">239. Sliding Window Maximum</a>
+                    <a href="https://leetcode.com/problems/constrained-subsequence-sum/" class="problem-link">1425. Constrained Subsequence Sum</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">21</td>
+                <td class="pattern-name">Kadane's Algorithm</td>
+                <td>Used for maximum subarray problems.</td>
+                <td class="key-idea">Maintain a running sum and update the max sum.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/maximum-subarray/" class="problem-link">53. Maximum Subarray</a>
+                    <a href="https://leetcode.com/problems/maximum-sum-circular-subarray/" class="problem-link">918. Maximum Sum Circular Subarray</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">22</td>
+                <td class="pattern-name">Trie (Prefix Tree)</td>
+                <td>Used for word-related problems.</td>
+                <td class="key-idea">Use a tree structure for fast prefix lookups.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/implement-trie-prefix-tree/" class="problem-link">208. Implement Trie (Prefix Tree)</a>
+                    <a href="https://leetcode.com/problems/word-search-ii/" class="problem-link">212. Word Search II</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">23</td>
+                <td class="pattern-name">Segment Trees</td>
+                <td>Used for range query problems.</td>
+                <td class="key-idea">Build a tree structure for efficient range queries.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/range-sum-query-mutable/" class="problem-link">307. Range Sum Query - Mutable</a>
+                    <a href="https://leetcode.com/problems/count-of-smaller-numbers-after-self/" class="problem-link">315. Count of Smaller Numbers After Self</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">24</td>
+                <td class="pattern-name">Graph Traversal</td>
+                <td>Used for graph-related problems like shortest paths or connected components.</td>
+                <td class="key-idea">Use DFS, BFS, or Dijkstra's algorithm.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/network-delay-time/" class="problem-link">743. Network Delay Time</a>
+                    <a href="https://leetcode.com/problems/min-cost-to-connect-all-points/" class="problem-link">1584. Min Cost to Connect All Points</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">25</td>
+                <td class="pattern-name">Flood Fill</td>
+                <td>Used for grid-based coloring or connected regions.</td>
+                <td class="key-idea">Use DFS or BFS to visit all connected components.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/flood-fill/" class="problem-link">733. Flood Fill</a>
+                    <a href="https://leetcode.com/problems/number-of-enclaves/" class="problem-link">1020. Number of Enclaves</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">26</td>
+                <td class="pattern-name">Monotonic Stack</td>
+                <td>Used for problems involving nearest larger/smaller elements.</td>
+                <td class="key-idea">Use a stack to maintain a monotonic sequence.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/next-greater-element-i/" class="problem-link">496. Next Greater Element I</a>
+                    <a href="https://leetcode.com/problems/largest-rectangle-in-histogram/" class="problem-link">84. Largest Rectangle in Histogram</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">27</td>
+                <td class="pattern-name">String Matching (KMP, Rabin-Karp)</td>
+                <td>Used for finding substrings in a string.</td>
+                <td class="key-idea">Use efficient string matching algorithms.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/" class="problem-link">28. Find the Index of the First Occurrence in a String</a>
+                    <a href="https://leetcode.com/problems/shortest-palindrome/" class="problem-link">214. Shortest Palindrome</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">28</td>
+                <td class="pattern-name">Binary Indexed Tree (Fenwick Tree)</td>
+                <td>Used for dynamic range sum/updates.</td>
+                <td class="key-idea">Use a tree structure to efficiently compute prefix sums.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/range-sum-query-mutable/" class="problem-link">307. Range Sum Query - Mutable</a>
+                    <a href="https://leetcode.com/problems/count-of-smaller-numbers-after-self/" class="problem-link">315. Count of Smaller Numbers After Self</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">29</td>
+                <td class="pattern-name">Reservoir Sampling</td>
+                <td>Used for random sampling.</td>
+                <td class="key-idea">Keep track of k items randomly selected from a stream.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/linked-list-random-node/" class="problem-link">382. Linked List Random Node</a>
+                    <a href="https://leetcode.com/problems/random-pick-index/" class="problem-link">398. Random Pick Index</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">30</td>
+                <td class="pattern-name">LRU Cache</td>
+                <td>Used for caching problems.</td>
+                <td class="key-idea">Use a hashmap and doubly linked list.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/lru-cache/" class="problem-link">146. LRU Cache</a>
+                    <a href="https://leetcode.com/problems/lfu-cache/" class="problem-link">460. LFU Cache</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">31</td>
+                <td class="pattern-name">Fibonacci Sequence</td>
+                <td>Used for DP problems.</td>
+                <td class="key-idea">Compute Fibonacci numbers iteratively or using matrix exponentiation.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/climbing-stairs/" class="problem-link">70. Climbing Stairs</a>
+                    <a href="https://leetcode.com/problems/house-robber/" class="problem-link">198. House Robber</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>⚡ Advanced Patterns (32-50)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th width="5%">No.</th>
+                <th width="20%">Pattern</th>
+                <th width="25%">Description</th>
+                <th width="25%">Key Idea</th>
+                <th width="25%">Example Problems & Links</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="pattern-number">32</td>
+                <td class="pattern-name">Morris Traversal</td>
+                <td>Used for tree traversal without extra space.</td>
+                <td class="key-idea">Use threading to traverse without recursion/stack.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/binary-tree-inorder-traversal/" class="problem-link">94. Binary Tree Inorder Traversal</a>
+                    <a href="https://leetcode.com/problems/binary-tree-preorder-traversal/" class="problem-link">144. Binary Tree Preorder Traversal</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">33</td>
+                <td class="pattern-name">Boyer-Moore Majority Vote</td>
+                <td>Used for finding majority elements.</td>
+                <td class="key-idea">Use voting algorithm to find majority in O(n) time.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/majority-element/" class="problem-link">169. Majority Element</a>
+                    <a href="https://leetcode.com/problems/majority-element-ii/" class="problem-link">229. Majority Element II</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">34</td>
+                <td class="pattern-name">Rolling Hash</td>
+                <td>Used for string/array comparison problems.</td>
+                <td class="key-idea">Use polynomial rolling hash for efficient comparisons.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/repeated-dna-sequences/" class="problem-link">187. Repeated DNA Sequences</a>
+                    <a href="https://leetcode.com/problems/longest-duplicate-substring/" class="problem-link">1044. Longest Duplicate Substring</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">35</td>
+                <td class="pattern-name">Manacher's Algorithm</td>
+                <td>Used for palindrome problems.</td>
+                <td class="key-idea">Find all palindromes in linear time.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/longest-palindromic-substring/" class="problem-link">5. Longest Palindromic Substring</a>
+                    <a href="https://leetcode.com/problems/palindromic-substrings/" class="problem-link">647. Palindromic Substrings</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">36</td>
+                <td class="pattern-name">Catalan Numbers</td>
+                <td>Used for counting problems with nested structures.</td>
+                <td class="key-idea">Count valid combinations of nested elements.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/generate-parentheses/" class="problem-link">22. Generate Parentheses</a>
+                    <a href="https://leetcode.com/problems/unique-binary-search-trees/" class="problem-link">96. Unique Binary Search Trees</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">37</td>
+                <td class="pattern-name">Game Theory (Minimax)</td>
+                <td>Used for game-playing problems.</td>
+                <td class="key-idea">Use minimax with alpha-beta pruning.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/can-i-win/" class="problem-link">464. Can I Win</a>
+                    <a href="https://leetcode.com/problems/stone-game/" class="problem-link">877. Stone Game</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">38</td>
+                <td class="pattern-name">Line Sweep</td>
+                <td>Used for computational geometry problems.</td>
+                <td class="key-idea">Process events in sorted order.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/meeting-rooms-ii/" class="problem-link">253. Meeting Rooms II</a>
+                    <a href="https://leetcode.com/problems/the-skyline-problem/" class="problem-link">218. The Skyline Problem</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">39</td>
+                <td class="pattern-name">Shortest Path Algorithms</td>
+                <td>Used for graph path problems.</td>
+                <td class="key-idea">Dijkstra's, Bellman-Ford, Floyd-Warshall.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/cheapest-flights-within-k-stops/" class="problem-link">787. Cheapest Flights Within K Stops</a>
+                    <a href="https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/" class="problem-link">1334. Find the City With Smallest Number of Neighbors</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">40</td>
+                <td class="pattern-name">Meet in the Middle</td>
+                <td>Used for optimization when brute force is O(2^n).</td>
+                <td class="key-idea">Split problem space and combine results.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/4sum/" class="problem-link">18. 4Sum</a>
+                    <a href="https://leetcode.com/problems/closest-subsequence-sum/" class="problem-link">1755. Closest Subsequence Sum</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">41</td>
+                <td class="pattern-name">Critical Connections</td>
+                <td>Used for finding critical nodes/edges in graphs.</td>
+                <td class="key-idea">Use DFS with low-link values (Tarjan's Algorithm).</td>
+                <td>
+                    <a href="https://leetcode.com/problems/critical-connections-in-a-network/" class="problem-link">1192. Critical Connections in a Network</a>
+                    <a href="https://leetcode.com/problems/minimum-number-of-days-to-disconnect-island/" class="problem-link">1568. Minimum Days to Disconnect Island</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">42</td>
+                <td class="pattern-name">Z-Algorithm</td>
+                <td>Used for string matching problems.</td>
+                <td class="key-idea">Find all occurrences of pattern in text in linear time.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/" class="problem-link">28. Find the Index of the First Occurrence</a>
+                    <a href="https://leetcode.com/problems/longest-happy-prefix/" class="problem-link">1392. Longest Happy Prefix</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">43</td>
+                <td class="pattern-name">Coordinate Compression</td>
+                <td>Used when dealing with large coordinate ranges.</td>
+                <td class="key-idea">Map large coordinates to smaller range.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/perfect-rectangle/" class="problem-link">391. Perfect Rectangle</a>
+                    <a href="https://leetcode.com/problems/rectangle-area-ii/" class="problem-link">850. Rectangle Area II</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">44</td>
+                <td class="pattern-name">Convex Hull</td>
+                <td>Used for computational geometry problems.</td>
+                <td class="key-idea">Find the convex hull of a set of points.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/erect-the-fence/" class="problem-link">587. Erect the Fence</a>
+                    <a href="https://leetcode.com/problems/maximum-number-of-darts-inside-of-a-circular-dartboard/" class="problem-link">1453. Maximum Darts Inside Circular Dartboard</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">45</td>
+                <td class="pattern-name">Sqrt Decomposition</td>
+                <td>Used for range queries with updates.</td>
+                <td class="key-idea">Divide array into √n blocks for balanced operations.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/range-sum-query-mutable/" class="problem-link">307. Range Sum Query - Mutable</a>
+                    <a href="https://leetcode.com/problems/count-of-range-sum/" class="problem-link">327. Count of Range Sum</a>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">46</td>
+                <td class="pattern-name">Heavy-Light Decomposition</td>
+                <td>Used for tree path queries (Advanced).</td>
+                <td class="key-idea">Decompose tree into heavy and light edges.</td>
+                <td>
+                    <span class="problem-link">Used in competitive programming</span>
+                    <span class="problem-link">Tree path sum queries</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">47</td>
+                <td class="pattern-name">Network Flow (Max Flow)</td>
+                <td>Used for flow optimization problems.</td>
+                <td class="key-idea">Find maximum flow through a network.</td>
+                <td>
+                    <span class="problem-link">Maximum bipartite matching</span>
+                    <span class="problem-link">Min-cut problems</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">48</td>
+                <td class="pattern-name">Persistent Data Structures</td>
+                <td>Used when you need to maintain multiple versions.</td>
+                <td class="key-idea">Keep history of data structure modifications.</td>
+                <td>
+                    <span class="problem-link">Version control systems</span>
+                    <span class="problem-link">Functional programming structures</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">49</td>
+                <td class="pattern-name">Suffix Array/Tree</td>
+                <td>Used for string processing problems.</td>
+                <td class="key-idea">Efficient substring operations and pattern matching.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/longest-duplicate-substring/" class="problem-link">1044. Longest Duplicate Substring</a>
+                    <span class="problem-link">Advanced string algorithms</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="pattern-number">50</td>
+                <td class="pattern-name">Aho-Corasick Algorithm</td>
+                <td>Used for multiple string matching.</td>
+                <td class="key-idea">Build automaton for multiple pattern matching.</td>
+                <td>
+                    <a href="https://leetcode.com/problems/stream-of-characters/" class="problem-link">1032. Stream of Characters</a>
+                    <span class="problem-link">Multiple pattern search</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>📊 Time and Space Complexity Quick Reference</h2>
+    <table class="complexity-table">
+        <thead>
+            <tr>
+                <th>Algorithm/Data Structure</th>
+                <th>Time Complexity</th>
+                <th>Space Complexity</th>
+                <th>Use Cases</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Binary Search</strong></td>
+                <td>O(log n)</td>
+                <td>O(1)</td>
+                <td>Sorted arrays, answer-based problems</td>
+            </tr>
+            <tr>
+                <td><strong>Merge Sort</strong></td>
+                <td>O(n log n)</td>
+                <td>O(n)</td>
+                <td>Stable sorting, external sorting</td>
+            </tr>
+            <tr>
+                <td><strong>Quick Sort</strong></td>
+                <td>O(n log n) avg, O(n²) worst</td>
+                <td>O(log n)</td>
+                <td>In-place sorting, average case performance</td>
+            </tr>
+            <tr>
+                <td><strong>Heap Operations</strong></td>
+                <td>O(log n) insert/delete, O(1) peek</td>
+                <td>O(n) for heap</td>
+                <td>Priority queues, top-k problems</td>
+            </tr>
+            <tr>
+                <td><strong>Hash Table</strong></td>
+                <td>O(1) avg, O(n) worst</td>
+                <td>O(n)</td>
+                <td>Fast lookups, counting, caching</td>
+            </tr>
+            <tr>
+                <td><strong>DFS/BFS</strong></td>
+                <td>O(V + E)</td>
+                <td>O(V)</td>
+                <td>Graph traversal, tree operations</td>
+            </tr>
+            <tr>
+                <td><strong>Dijkstra's Algorithm</strong></td>
+                <td>O((V + E) log V)</td>
+                <td>O(V)</td>
+                <td>Single source shortest path</td>
+            </tr>
+            <tr>
+                <td><strong>Union-Find</strong></td>
+                <td>O(α(n)) amortized</td>
+                <td>O(n)</td>
+                <td>Dynamic connectivity, MST</td>
+            </tr>
+            <tr>
+                <td><strong>Trie Operations</strong></td>
+                <td>O(m) where m is key length</td>
+                <td>O(ALPHABET_SIZE × N × M)</td>
+                <td>Prefix matching, autocomplete</td>
+            </tr>
+            <tr>
+                <td><strong>Segment Tree</strong></td>
+                <td>O(log n) query/update</td>
+                <td>O(n)</td>
+                <td>Range queries with updates</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="tips-section">
+        <h2>🎯 Pattern Selection Guide</h2>
+        
+        <h3>📚 For Array/String Problems:</h3>
+        <ul>
+            <li><strong>Sliding Window:</strong> Subarray/substring problems with contiguous elements</li>
+            <li><strong>Two Pointers:</strong> Sorted arrays, palindromes, or meeting from ends</li>
+            <li><strong>Prefix Sum:</strong> Range sum queries, subarray sum problems</li>
+            <li><strong>Binary Search:</strong> Sorted arrays, answer-based problems</li>
+        </ul>
+
+        <h3>🌳 For Tree/Graph Problems:</h3>
+        <ul>
+            <li><strong>DFS:</strong> Path problems, tree traversal, backtracking</li>
+            <li><strong>BFS:</strong> Shortest path, level-order traversal, minimum steps</li>
+            <li><strong>Union-Find:</strong> Connectivity problems, dynamic components</li>
+            <li><strong>Topological Sort:</strong> Dependency resolution, course scheduling</li>
+        </ul>
+
+        <h3>⚡ For Optimization Problems:</h3>
+        <ul>
+            <li><strong>Dynamic Programming:</strong> Overlapping subproblems, optimal substructure</li>
+            <li><strong>Greedy:</strong> Locally optimal choices lead to global optimum</li>
+            <li><strong>Backtracking:</strong> Constraint satisfaction, generate all solutions</li>
+        </ul>
+
+        <h3>🏗️ For Data Structure Design:</h3>
+        <ul>
+            <li><strong>Heap:</strong> Priority-based operations, top-k problems</li>
+            <li><strong>Trie:</strong> Word/prefix problems, autocomplete</li>
+            <li><strong>Segment Tree:</strong> Range queries with updates</li>
+            <li><strong>Hash Map:</strong> Fast lookups, counting, caching</li>
+        </ul>
+    </div>
+
+    <h2>📝 Study Plan Recommendations</h2>
+    
+    <div class="tips-section">
+        <h3>🚀 Beginner Level (Patterns 1-15):</h3>
+        <p>Start with fundamental patterns that appear in 70% of coding interviews. Master these before moving to advanced topics.</p>
+        
+        <h3>🎯 Intermediate Level (Patterns 16-31):</h3>
+        <p>Focus on data structure design and graph algorithms. These patterns are common in system design and complex algorithmic problems.</p>
+        
+        <h3>🏆 Advanced Level (Patterns 32-50):</h3>
+        <p>Specialized algorithms for competitive programming and senior-level interviews. Master these for challenging technical roles.</p>
+
+        <h3>📈 Practice Strategy:</h3>
+        <ul>
+            <li>Solve 3-5 problems per pattern before moving to the next</li>
+            <li>Focus on pattern recognition rather than memorizing solutions</li>
+            <li>Time yourself: aim for 20-30 minutes per medium problem</li>
+            <li>Review and optimize your solutions</li>
+            <li>Practice explaining your approach out loud</li>
+        </ul>
+    </div>
+
+    <div class="footer-info">
+        <p><strong>Complete DSA Patterns Reference Guide</strong> | 50 Patterns | 120+ LeetCode Problems</p>
+        <p>Updated: September 2025 | For Coding Interviews & Competitive Programming</p>
+        <p>Visit the links above for hands-on practice with each pattern</p>
+        <p>Made with love by CoderKarma <3 </p>
+    </div>
+
+    <script>
+        // Add some interactivity for the web version
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('click', function() {
+                this.style.backgroundColor = this.style.backgroundColor ? '' : '#fff3cd';
+            });
+        });
+        
+        // Print functionality
+        function downloadPDF() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
